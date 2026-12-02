@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latihan Soal ASAS Bahasa Jepang XI SMK (40 Soal)</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --secondary: #64748b;
+            --success: #16a34a;
+            --success-bg: #dcfce7;
+            --danger: #dc2626;
+            --danger-bg: #fee2e2;
+            --bg-main: #f8fafc;
+            --bg-card: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --radius: 12px;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding-bottom: 40px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #1e40af, #3b82f6);
+            color: white;
+            padding: 20px 16px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            margin-bottom: 24px;
+        }
+
+        header h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        header p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 16px;
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 24px;
+        }
+
+        @media (max-width: 850px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Card Styles */
+        .card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 24px;
+            border: 1px solid var(--border);
+        }
+
+        /* Quiz Header Info */
+        .quiz-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .badge {
+            background: #eff6ff;
+            color: var(--primary);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .progress-text {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        /* Reading Box if applicable */
+        .reading-box {
+            background: #f1f5f9;
+            border-left: 4px solid var(--primary);
+            padding: 14px 16px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            font-size: 0.95rem;
+        }
+
+        .reading-box h4 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            color: var(--primary);
+            margin-bottom: 6px;
+            letter-spacing: 0.5px;
+        }
+
+        /* Question Text */
+        .question-text {
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #0f172a;
+        }
+
+        .jp-font {
+            font-size: 1.25rem;
+            letter-spacing: 0.5px;
+        }
+
+        /* Options */
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option-btn {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            text-align: left;
+            padding: 14px 16px;
+            background: #ffffff;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 1rem;
+            color: var(--text-main);
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--primary);
+            background: #f8fafc;
+        }
+
+        .option-letter {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #e2e8f0;
+            color: #334155;
+            font-weight: 700;
+            margin-right: 12px;
+            flex-shrink: 0;
+            font-size: 0.9rem;
+        }
+
+        /* Option States */
+        .option-btn.selected {
+            border-color: var(--primary);
+            background: #eff6ff;
+        }
+        .option-btn.selected .option-letter {
+            background: var(--primary);
+            color: white;
+        }
+
+        .option-btn.correct {
+            border-color: var(--success);
+            background: var(--success-bg);
+            color: #14532d;
+        }
+        .option-btn.correct .option-letter {
+            background: var(--success);
+            color: white;
+        }
+
+        .option-btn.wrong {
+            border-color: var(--danger);
+            background: var(--danger-bg);
+            color: #7f1d1d;
+        }
+        .option-btn.wrong .option-letter {
+            background: var(--danger);
+            color: white;
+        }
+
+        .option-btn:disabled {
+            cursor: default;
+        }
+
+        /* Explanation Box */
+        .explanation-box {
+            margin-top: 20px;
+            padding: 16px;
+            border-radius: 10px;
+            background: #fefce8;
+            border: 1px solid #fef08a;
+            color: #854d0e;
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .explanation-box.show {
+            display: block;
+        }
+
+        .explanation-title {
+            font-weight: 700;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Navigation Controls */
+        .nav-controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 24px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+            gap: 12px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: background 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        .btn-primary:hover:not(:disabled) {
+            background: var(--primary-hover);
+        }
+
+        .btn-outline {
+            background: white;
+            border: 1px solid var(--border);
+            color: var(--text-main);
+        }
+        .btn-outline:hover:not(:disabled) {
+            background: #f1f5f9;
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+        .btn-success:hover {
+            background: #15803d;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Sidebar Navigation Grid */
+        .sidebar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .sidebar-header h3 {
+            font-size: 1rem;
+        }
+
+        .score-pill {
+            background: #dcfce7;
+            color: #166534;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .num-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .num-btn {
+            aspect-ratio: 1;
+            border: 1px solid var(--border);
+            background: white;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.15s;
+            color: var(--text-main);
+        }
+
+        .num-btn:hover {
+            border-color: var(--primary);
+        }
+
+        .num-btn.active {
+            ring: 2px solid var(--primary);
+            border: 2px solid var(--primary);
+            font-weight: 800;
+        }
+
+        .num-btn.answered-correct {
+            background: var(--success);
+            color: white;
+            border-color: var(--success);
+        }
+
+        .num-btn.answered-wrong {
+            background: var(--danger);
+            color: white;
+            border-color: var(--danger);
+        }
+
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 3px;
+        }
+
+        /* Result Modal / View */
+        #result-screen {
+            display: none;
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        .score-circle {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: #eff6ff;
+            border: 6px solid var(--primary);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .score-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1;
+        }
+
+        .score-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin: 24px 0;
+            text-align: center;
+        }
+
+        .stat-box {
+            padding: 14px;
+            border-radius: 10px;
+            background: #f8fafc;
+            border: 1px solid var(--border);
+        }
+
+        .stat-val {
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        .stat-lbl {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Latihan Soal ASAS Bahasa Jepang</h1>
+    <p>Kelas XI SMK Prestasi Prima • 40 Soal Pilihan Ganda & Pembahasan</p>
+</header>
+
+<!-- Main Quiz View -->
+<div class="container" id="quiz-screen">
+    <!-- Left: Question Area -->
+    <div class="card">
+        <div class="quiz-meta">
+            <span class="badge" id="category-badge">Materi</span>
+            <span class="progress-text" id="question-counter">Soal 1 dari 40</span>
+        </div>
+
+        <div class="reading-box" id="reading-container" style="display: none;">
+            <h4 id="reading-title">Bacaan</h4>
+            <div id="reading-content"></div>
+        </div>
+
+        <div class="question-text" id="question-text">
+            Memuat soal...
+        </div>
+
+        <div class="options-list" id="options-container">
+            <!-- Options injected by JS -->
+        </div>
+
+        <div class="explanation-box" id="explanation-box">
+            <div class="explanation-title" id="explanation-status">💡 Pembahasan</div>
+            <div id="explanation-text"></div>
+        </div>
+
+        <div class="nav-controls">
+            <button class="btn btn-outline" id="prev-btn" onclick="prevQuestion()">← Sebelumnya</button>
+            <button class="btn btn-primary" id="next-btn" onclick="nextQuestion()">Selanjutnya →</button>
+        </div>
+    </div>
+
+    <!-- Right: Navigation Sidebar -->
+    <div class="card" style="align-self: start;">
+        <div class="sidebar-header">
+            <h3>Navigasi Soal</h3>
+            <span class="score-pill" id="live-score">Benar: 0</span>
+        </div>
+
+        <div class="legend">
+            <div class="legend-item"><span class="dot" style="background: var(--success);"></span> Benar</div>
+            <div class="legend-item"><span class="dot" style="background: var(--danger);"></span> Salah</div>
+            <div class="legend-item"><span class="dot" style="background: white; border: 1px solid #cbd5e1;"></span> Belum</div>
+        </div>
+
+        <div class="num-grid" id="nav-grid">
+            <!-- 1-40 buttons injected by JS -->
+        </div>
+
+        <button class="btn btn-success" style="width: 100%;" onclick="finishQuiz()">Selesai & Lihat Skor Akhir</button>
+    </div>
+</div>
+
+<!-- Result View -->
+<div id="result-screen">
+    <div class="card" style="text-align: center;">
+        <h2 style="margin-bottom: 8px;">Hasil Latihan ASAS Bahasa Jepang</h2>
+        <p style="color: var(--text-muted); margin-bottom: 24px;">Berikut adalah ringkasan hasil pengerjaanmu:</p>
+
+        <div class="score-circle">
+            <span class="score-number" id="final-score">0</span>
+            <span class="score-label">Nilai Akhir</span>
+        </div>
+
+        <p id="feedback-message" style="font-weight: 600; font-size: 1.1rem; margin-bottom: 16px;"></p>
+
+        <div class="stats-grid">
+            <div class="stat-box">
+                <div class="stat-val" style="color: var(--success);" id="total-correct">0</div>
+                <div class="stat-lbl">Jawaban Benar</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-val" style="color: var(--danger);" id="total-wrong">0</div>
+                <div class="stat-lbl">Jawaban Salah</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-val" style="color: var(--secondary);" id="total-unanswered">0</div>
+                <div class="stat-lbl">Belum Dijawab</div>
+            </div>
+        </div>
+
+        <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+            <button class="btn btn-outline" onclick="reviewAnswers()">🔍 Tinjau Kembali Soal</button>
+            <button class="btn btn-primary" onclick="restartQuiz()">🔄 Ulangi Kuis</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Teks Bacaan dari PDF
+    const readingAsaGohan = `
+        <p class="jp-font"><strong>Asa-gohan</strong><br>
+        Watashi wa maiasa go-ji ni asa-gohan o tabemasu. Gohan to sakana o tabemasu. Mizu o nomimasu.<br>
+        Otôto wa uchi de asa-gohan o tabemasen. Gakkô de pan o tabemasu. Jûsu o nomimasu.<br>
+        Chichi wa gohan to niku to yasai o tabemasu. Nani mo nomimasen.</p>
+    `;
+
+    const readingRina = `
+        <p class="jp-font"><strong>Rina-san no Ichinichi</strong><br>
+        Watashi wa Rina desu. Mai-nichi 5-ji ni okimasu. Sorekara kao o araimasu.<br>
+        5-ji han ni oinori o shimasu. 6-ji goro shawâ o abimasu.<br>
+        Sorekara, asa-gohan o tabemasu. Kôcha o nomimasu.<br>
+        7-ji ni gakkô e ikimasu. Uchi kara gakkô made baiku de 20-pun gurai desu.<br>
+        Gogo 1-ji ni uchi e kaerimasu.</p>
+    `;
+
+    // Bank 40 Soal Sesuai Kisi-Kisi
+    const questions = [
+        // --- MATERI 1: ASA GOHAN & MAKANAN/MINUMAN (1-8) ---
+        {
+            category: "1. Asa Gohan & Makanan",
+            question: "Kegiatan makan pada pukul 07:00 pagi dalam bahasa Jepang disebut...",
+            options: ["ひるごはん (hiru-gohan)", "ばんごはん (ban-gohan)", "あさごはん (asa-gohan)", "ごはん (gohan)"],
+            answer: 2,
+            explanation: "あさごはん (asa-gohan) berarti sarapan / makan pagi (sekitar pukul 07:00). Hiru-gohan adalah makan siang, dan ban-gohan adalah makan malam."
+        },
+        {
+            category: "1. Asa Gohan & Makanan",
+            question: "Catatan penting pada materi waktu makan: Untuk menyebutkan 'makan malam' pada pukul 19:00 hanya digunakan kata...",
+            options: ["よるごはん (yoru-gohan)", "ばんごはん (ban-gohan)", "ひるごはん (hiru-gohan)", "あさごはん (asa-gohan)"],
+            answer: 1,
+            explanation: "Sesuai catatan buku paket Sakura 2 hal. 19, untuk 'makan malam' hanya digunakan istilah ばんごはん (ban-gohan)."
+        },
+        {
+            category: "1. Asa Gohan & Makanan",
+            question: "Kosakata bahasa Jepang untuk 'telur' dan 'sayuran' secara berturut-turut adalah...",
+            options: ["にく (niku) dan さかな (sakana)", "たまご (tamago) dan やさい (yasai)", "パン (pan) dan くだもの (kudamono)", "たまご (tamago) dan くだもの (kudamono)"],
+            answer: 1,
+            explanation: "たまご (tamago) = telur, やさい (yasai) = sayuran. Sedangkan niku = daging, sakana = ikan, kudamono = buah."
+        },
+        {
+            category: "1. Asa Gohan & Makanan",
+            question: "Jika seseorang sarapan dengan 'パン' (pan) dan 'ぎゅうにゅう' (gyûnyû), maka menu sarapannya adalah...",
+            options: ["Nasi dan air putih", "Roti dan susu", "Ikan dan teh manis", "Roti dan jus"],
+            answer: 1,
+            explanation: "パン (pan) artinya roti, dan ぎゅうにゅう (gyûnyû) artinya susu."
+        },
+        {
+            category: "1. Asa Gohan & Makanan",
+            question: "Manakah di bawah ini yang termasuk kelompok kosakata minuman dalam bahasa Jepang?",
+            options: ["さかな、にく、たまご", "みず、こうちゃ、コーヒー", "やさい、くだもの、パン", "ごはん、みず、たまご"],
+            answer: 1,
+            explanation: "みず (mizu = air), こうちゃ (kôcha = teh), dan コーヒー (kôhî = kopi) semuanya adalah minuman."
+        },
+        {
+            category: "1. Asa Gohan & Makanan",
+            question: "Kata 'ごはん' (gohan) mempunyai dua makna dalam bahasa Jepang, yaitu...",
+            options: ["Sarapan dan makan malam", "Nasi putih dan roti", "Nasi putih dan nasi lengkap dengan lauk-pauk", "Makanan dan minuman"],
+            answer: 2,
+            explanation: "Sesuai catatan materi Kata Kerja/Makanan: ごはん (gohan) bermakna (1) nasi putih, dan (2) nasi lengkap dengan lauk-pauk."
+        },
+        {
+            category: "1. Asa Gohan & Makanan",
+            question: "Bahasa Jepang dari 'ikan' dan 'buah-buahan' adalah...",
+            options: ["さかな (sakana) dan くだもの (kudamono)", "にく (niku) dan やさい (yasai)", "たまご (tamago) dan パン (pan)", "さかな (sakana) dan やさい (yasai)"],
+            answer: 0,
+            explanation: "さかな (sakana) berarti ikan, dan くだもの (kudamono) berarti buah-buahan."
+        },
+        {
+            category: "1. Asa Gohan & Makanan",
+            question: "Arti dari kalimat 'ひるごはんに にくと やさいを たべます' adalah...",
+            options: ["Sarapan makan ikan dan telur", "Makan siang makan daging dan sayuran", "Makan malam makan nasi dan buah", "Makan siang minum jus dan susu"],
+            answer: 1,
+            explanation: "Hiru-gohan (makan siang), niku (daging), yasai (sayuran), tabemasu (makan)."
+        },
+
+        // --- MATERI 2: ALAT TRANSPORTASI & POLA KALIMAT (9-16) ---
+        {
+            category: "2. Alat Transportasi",
+            question: "Kosakata bahasa Jepang untuk 'sepeda' dan 'sepeda motor' adalah...",
+            options: ["くるま (kuruma) dan バス (basu)", "じてんしゃ (jitensha) dan バイク (baiku)", "バイク (baiku) dan くるま (kuruma)", "バス (basu) dan じてんしゃ (jitensha)"],
+            answer: 1,
+            explanation: "じてんしゃ (jitensha) = sepeda, sedangkan バイク (baiku) = sepeda motor."
+        },
+        {
+            category: "2. Alat Transportasi",
+            question: "Partikel yang digunakan setelah kata benda alat transportasi untuk menyatakan 'naik / menggunakan' kendaraan adalah...",
+            options: ["へ (e)", "を (o)", "で (de)", "に (ni)"],
+            answer: 2,
+            explanation: "Pola kalimat: KB(alat transportasi) で KB(tempat) へ ikimasu. Partikel で (de) menunjukkan alat/sarana transportasi."
+        },
+        {
+            category: "2. Alat Transportasi",
+            question: "Untuk menyatakan pergi ke sekolah dengan 'berjalan kaki', ungkapan yang tepat adalah...",
+            options: ["あるいて で がっこうへ いきます", "あるいて がっこうへ いきます", "くるま で がっこうへ いきます", "じてんしゃ で がっこうへ いきます"],
+            answer: 1,
+            explanation: "Khusus berjalan kaki (あるいて / aruite), TIDAK menggunakan partikel で (de). Jadi langsung 'Aruite gakkô e ikimasu'."
+        },
+        {
+            category: "2. Alat Transportasi",
+            question: "Arti dari kalimat 'バスで がっこうへ きます' adalah...",
+            options: ["Pulang ke rumah naik bus", "Pergi ke sekolah naik mobil", "Datang ke sekolah naik bus", "Pergi ke rumah Rini naik motor"],
+            answer: 2,
+            explanation: "Basu de (naik bus), gakkô e (ke sekolah), kimasu (datang)."
+        },
+        {
+            category: "2. Alat Transportasi",
+            question: "Kata tanya yang digunakan untuk menanyakan 'Naik apa?' saat pergi ke suatu tempat adalah...",
+            options: ["どのぐらい (dono gurai)", "なんで (nan de)", "どこへ (doko e)", "なんじに (nan-ji ni)"],
+            answer: 1,
+            explanation: "なんで (nan de) digunakan untuk menanyakan alat transportasi (naik apa?). Sedangkan どのぐらい (dono gurai) untuk menanyakan durasi waktu."
+        },
+        {
+            category: "2. Alat Transportasi",
+            question: "Kata kerja yang berarti 'pulang ke rumah' adalah...",
+            options: ["うちへ いきます (uchi e ikimasu)", "うちへ きます (uchi e kimasu)", "うちへ かえります (uchi e kaerimasu)", "がっこうへ いきます (gakkô e ikimasu)"],
+            answer: 2,
+            explanation: "かえります (kaerimasu) berarti pulang. 'Uchi e kaerimasu' artinya pulang ke rumah."
+        },
+        {
+            category: "2. Alat Transportasi",
+            question: "Perhatikan kalimat: 'くるまで リニさんの うちへ いきます'. Artinya adalah...",
+            options: ["Pergi ke rumah Rini naik mobil", "Pulang ke rumah Rini naik motor", "Datang ke rumah Rini naik sepeda", "Pergi ke sekolah Rini naik bus"],
+            answer: 0,
+            explanation: "Kuruma de (naik mobil), Rini-san no uchi e (ke rumah Rini), ikimasu (pergi)."
+        },
+        {
+            category: "2. Alat Transportasi",
+            question: "Fungsi dari kata tanya 'どのぐらい' (dono gurai) dalam materi alat transportasi adalah untuk menanyakan...",
+            options: ["Jenis kendaraan", "Tujuan tempat", "Berapa lama waktu tempuh", "Jam berapa berangkat"],
+            answer: 2,
+            explanation: "どのぐらい (dono gurai) berarti 'kira-kira berapa lama', digunakan untuk menanyakan durasi perjalanan (contoh: 20-pun gurai desu)."
+        },
+
+        // --- MATERI 3: KATA KERJA & WAKTU (17-24) ---
+        {
+            category: "3. Kata Kerja & Waktu",
+            question: "Bahasa Jepang dari kegiatan 'mencuci muka' dan 'menggosok gigi' adalah...",
+            options: ["かおを あらいます dan はを みがきます", "シャワーを あびます dan かおを あらいます", "はを みがきます dan ごはんを たべます", "せんたくします dan そうじします"],
+            answer: 0,
+            explanation: "かおを あらいます (kao o araimasu) = mencuci muka, はを みがきます (ha o migakimasu) = menggosok gigi."
+        },
+        {
+            category: "3. Kata Kerja & Waktu",
+            question: "Kata kerja 'おいのりを します' (oinori o shimasu) memiliki arti...",
+            options: ["Mengerjakan PR", "Berdoa / sholat / beribadah", "Mencuci pakaian", "Membersihkan ruangan"],
+            answer: 1,
+            explanation: "おいのりを します (oinori o shimasu) berarti berdoa / beribadah."
+        },
+        {
+            category: "3. Kata Kerja & Waktu",
+            question: "Jika kamu ingin mengatakan 'mendengarkan musik' dan 'menonton televisi', kalimat yang tepat adalah...",
+            options: ["しんぶんを よみます dan てがみを かきます", "おんがくを ききます dan テレビを みます", "ラジオを ききます dan ざっしを よみます", "テレビを みます dan しゅくだいを します"],
+            answer: 1,
+            explanation: "おんがくを ききます (on'gaku o kikimasu) = mendengarkan musik, テレビを みます (terebi o mimasu) = menonton TV."
+        },
+        {
+            category: "3. Kata Kerja & Waktu",
+            question: "Pasangan kata benda dan kata kerja yang BENAR di bawah ini adalah...",
+            options: ["てがみを よみます (membaca surat)", "しんぶんを かきます (menulis koran)", "しゅくだいを します (mengerjakan PR)", "おんがくを みます (menonton musik)"],
+            answer: 2,
+            explanation: "しゅくだいを します (shukudai o shimasu) = mengerjakan PR. Surat pasangannya kakimasu (menulis), koran pasangannya yomimasu (membaca)."
+        },
+        {
+            category: "3. Kata Kerja & Waktu",
+            question: "Arti dari 'せんたくします' (sentaku-shimasu) dan 'そうじします' (sôji-shimasu) adalah...",
+            options: ["Mandi dan makan", "Mencuci baju dan bersih-bersih", "Belajar dan berdoa", "Membaca majalah dan mendengarkan radio"],
+            answer: 1,
+            explanation: "せんたくします (sentaku-shimasu) = mencuci pakaian, そうじします (sôji-shimasu) = bersih-bersih / menyapu."
+        },
+        {
+            category: "3. Kata Kerja & Waktu",
+            question: "Kata keterangan waktu 'あさ' (asa), 'ひる' (hiru), dan 'よる' (yoru) secara berurutan berarti...",
+            options: ["Pagi, siang, malam", "Malam, siang, pagi", "Siang, sore, malam", "Kemarin, hari ini, besok"],
+            answer: 0,
+            explanation: "あさ (asa) = pagi (7:00 AM), ひる (hiru) = siang (12:00 PM), よる (yoru) = malam (7:00 PM)."
+        },
+        {
+            category: "3. Kata Kerja & Waktu",
+            question: "Dalam bahasa Jepang, kata benda 'ざっし' (zasshi) dan 'ラジオ' (rajio) memiliki arti...",
+            options: ["Koran dan televisi", "Majalah dan radio", "Surat dan musik", "Buku dan telepon"],
+            answer: 1,
+            explanation: "ざっし (zasshi) = majalah, ラジオ (rajio) = radio."
+        },
+        {
+            category: "3. Kata Kerja & Waktu",
+            question: "Kegiatan mandi menggunakan shower dalam bahasa Jepang disebut...",
+            options: ["みずを のみます", "シャワーを あびます", "かおを あらいます", "はを みがきます"],
+            answer: 1,
+            explanation: "シャワーを あびます (shawâ o abimasu) berarti mandi shower (bisa juga みずを あびます / mizu o abimasu untuk mandi siram)."
+        },
+
+        // --- MATERI 4: KARANGAN ASA GOHAN & RINA SAN NO ICHINICHI (25-30) ---
+        {
+            category: "4. Karangan (Reading)",
+            readingTitle: "Karangan: Asa-gohan",
+            reading: readingAsaGohan,
+            question: "Berdasarkan karangan 'Asa-gohan', jam berapa 'Watashi' (Saya) sarapan setiap pagi?",
+            options: ["Pukul 05:00 pagi", "Pukul 06:00 pagi", "Pukul 07:00 pagi", "Pukul 05:30 pagi"],
+            answer: 0,
+            explanation: "Pada kalimat pertama tertulis: 'Watashi wa maiasa go-ji ni asa-gohan o tabemasu' (go-ji = jam 5)."
+        },
+        {
+            category: "4. Karangan (Reading)",
+            readingTitle: "Karangan: Asa-gohan",
+            reading: readingAsaGohan,
+            question: "Apa yang dimakan dan diminum oleh 'Otôto' (Adik laki-laki) di sekolah berdasarkan teks?",
+            options: ["Nasi, ikan, dan air putih", "Roti dan jus", "Nasi, daging, dan sayur", "Roti dan susu"],
+            answer: 1,
+            explanation: "Tertulis: 'Otôto wa uchi de asa-gohan o tabemasen. Gakkô de pan o tabemasu. Jûsu o nomimasu.' (Adik makan roti dan minum jus di sekolah)."
+        },
+        {
+            category: "4. Karangan (Reading)",
+            readingTitle: "Karangan: Asa-gohan",
+            reading: readingAsaGohan,
+            question: "Berdasarkan teks 'Asa-gohan', pernyataan yang BENAR mengenai 'Chichi' (Ayah) adalah...",
+            options: ["Ayah minum kopi saat sarapan", "Ayah makan nasi, daging, dan sayur, serta tidak minum apa-apa", "Ayah sarapan roti di sekolah", "Ayah makan nasi dan ikan"],
+            answer: 1,
+            explanation: "Tertulis: 'Chichi wa gohan to niku to yasai o tabemasu. Nani mo nomimasen.' (Nani mo nomimasen = tidak minum apa pun)."
+        },
+        {
+            category: "4. Karangan (Reading)",
+            readingTitle: "Karangan: Rina-san no Ichinichi",
+            reading: readingRina,
+            question: "Berdasarkan karangan 'Rina-san no Ichinichi', apa yang dilakukan Rina pada pukul 05:30 (5-ji han)?",
+            options: ["Bangun tidur", "Mandi shower", "Berdoa / sholat (oinori o shimasu)", "Berangkat ke sekolah"],
+            answer: 2,
+            explanation: "Tertulis: '5-ji han ni oinori o shimasu.' (Pada pukul 5.30 berdoa/sholat)."
+        },
+        {
+            category: "4. Karangan (Reading)",
+            readingTitle: "Karangan: Rina-san no Ichinichi",
+            reading: readingRina,
+            question: "Bagaimana cara Rina pergi ke sekolah dan berapa lama waktu tempuhnya?",
+            options: ["Naik bus selama 20 menit", "Naik sepeda motor selama kira-kira 20 menit", "Berjalan kaki selama 15 menit", "Naik mobil selama 30 menit"],
+            answer: 1,
+            explanation: "Tertulis: 'Uchi kara gakkô made baiku de 20-pun gurai desu.' (Dari rumah ke sekolah naik motor sekitar 20 menit)."
+        },
+        {
+            category: "4. Karangan (Reading)",
+            readingTitle: "Karangan: Rina-san no Ichinichi",
+            reading: readingRina,
+            question: "Pukul berapa Rina pulang ke rumah (uchi e kaerimasu)?",
+            options: ["Pukul 12:00 siang", "Pukul 01:00 siang (Gogo 1-ji)", "Pukul 05:00 sore", "Pukul 07:00 malam"],
+            answer: 1,
+            explanation: "Tertulis di kalimat terakhir: 'Gogo 1-ji ni uchi e kaerimasu.' (Gogo 1-ji = jam 1 siang)."
+        },
+
+        // --- MATERI 5: KATAKANA (31-35) ---
+        {
+            category: "5. Huruf Katakana",
+            question: "Penulisan nama 'RINA' dalam huruf Katakana yang benar adalah...",
+            options: ["リナ", "ラナ", "ルナ", "レナ"],
+            answer: 0,
+            explanation: "リ = Ri, ナ = Na. Jadi リナ dibaca RINA."
+        },
+        {
+            category: "5. Huruf Katakana",
+            question: "Nama 'AHMAD' jika ditransliterasikan ke dalam huruf Katakana menjadi アフマド. Huruf Katakana yang dibaca 'MA' adalah...",
+            options: ["ア", "フ", "マ", "ド"],
+            answer: 2,
+            explanation: "ア (A), フ (Fu), マ (Ma), ド (Do)."
+        },
+        {
+            category: "5. Huruf Katakana",
+            question: "Penulisan nama 'SITI' (dalam ejaan Jepang menjadi SHICHI) dalam huruf Katakana adalah...",
+            options: ["シチ", "ツチ", "ソチ", "ンチ"],
+            answer: 0,
+            explanation: "シ (Shi) dan チ (Chi) -> シチ. Perhatikan perbedaan シ (Shi) yang goresannya miring ke atas dan ツ (Tsu) yang goresannya ke bawah."
+        },
+        {
+            category: "5. Huruf Katakana",
+            question: "Bagaimana cara membaca tulisan Katakana berikut: 'ユスフ'?",
+            options: ["YUSUFU", "YASUFU", "YOSUFU", "YUSUHO"],
+            answer: 0,
+            explanation: "ユ = Yu, ス = Su, フ = Fu -> YUSUFU (Yusuf)."
+        },
+        {
+            category: "5. Huruf Katakana",
+            question: "Penulisan nama 'EKO' dalam huruf Katakana yang tepat adalah...",
+            options: ["エコ", "オコ", "エヨ", "アコ"],
+            answer: 0,
+            explanation: "エ = E, コ = Ko -> エコ (Eko)."
+        },
+
+        // --- MATERI 6: HIRAGANA (36-40) ---
+        {
+            category: "6. Huruf Hiragana",
+            question: "Ubahlah kalimat romaji berikut ke dalam huruf Hiragana yang tepat: 'mizu o nomimasu'",
+            options: ["みずを のみます", "みすを のみます", "みつを のみます", "みずお のみます"],
+            answer: 0,
+            explanation: "mizu = みず, partikel o = を, nomimasu = のみます. Jadi: みずを のみます."
+        },
+        {
+            category: "6. Huruf Hiragana",
+            question: "Penulisan Hiragana yang benar untuk kalimat 'asa-gohan o tabemasu' adalah...",
+            options: ["あさごはんを たべます", "あさこはんを たへます", "おさごはんを たべます", "あさごはんお たべます"],
+            answer: 0,
+            explanation: "asa = あさ, gohan = ごはん, partikel o = を, tabemasu = たべます."
+        },
+        {
+            category: "6. Huruf Hiragana",
+            question: "Ubahlah kalimat romaji ini menjadi Hiragana: 'kuruma de gakkô e ikimasu'",
+            options: ["くるまで がっこうへ いきます", "くろまで がっこうえ いきます", "くるまで かっこうへ いきます", "くるまで がっこうへ きます"],
+            answer: 0,
+            explanation: "kuruma = くるま, de = で, gakkô = がっこう (dengan tsu kecil っ), partikel e = へ, ikimasu = いきます."
+        },
+        {
+            category: "6. Huruf Hiragana",
+            question: "Manakah penulisan Hiragana yang BENAR untuk kalimat 'watashi wa mainichi benkyô shimasu' (atau 'watashi wa kao o araimasu')?",
+            options: ["わたしは かおを あらいます", "わたしわ かおを あらいます", "わたしは かをお あらいます", "わたさは かおを あらいます"],
+            answer: 0,
+            explanation: "watashi = わたし, partikel wa ditulis menggunakan hiragana は (ha), kao = かお, partikel o = を, araimasu = あらいます."
+        },
+        {
+            category: "6. Huruf Hiragana",
+            question: "Ubahlah kalimat romaji berikut ke huruf Hiragana: 'shinbun o yomimasu'",
+            options: ["しんぶんを よみます", "しんぷんを よみます", "しむぶんを よみます", "しんぶんを まみます"],
+            answer: 0,
+            explanation: "shi = し, n = ん, bu = ぶ, n = ん (しんぶん), partikel o = を, yomimasu = よみます."
+        }
+    ];
+
+    // State Aplikasi
+    let currentIdx = 0;
+    let userAnswers = new Array(questions.length).fill(null);
+
+    // Elemen DOM
+    const questionCounter = document.getElementById('question-counter');
+    const categoryBadge = document.getElementById('category-badge');
+    const readingContainer = document.getElementById('reading-container');
+    const readingTitle = document.getElementById('reading-title');
+    const readingContent = document.getElementById('reading-content');
+    const questionText = document.getElementById('question-text');
+    const optionsContainer = document.getElementById('options-container');
+    const explanationBox = document.getElementById('explanation-box');
+    const explanationStatus = document.getElementById('explanation-status');
+    const explanationText = document.getElementById('explanation-text');
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const navGrid = document.getElementById('nav-grid');
+    const liveScore = document.getElementById('live-score');
+
+    // Inisialisasi Navigasi Grid 1-40
+    function initNavGrid() {
+        navGrid.innerHTML = '';
+        questions.forEach((_, idx) => {
+            const btn = document.createElement('button');
+            btn.className = 'num-btn';
+            btn.textContent = idx + 1;
+            btn.onclick = () => goToQuestion(idx);
+            btn.id = `nav-btn-${idx}`;
+            navGrid.appendChild(btn);
+        });
+    }
+
+    // Render Soal Saat Ini
+    function renderQuestion() {
+        const q = questions[currentIdx];
+        
+        // Update Header & Badge
+        categoryBadge.textContent = q.category;
+        questionCounter.textContent = `Soal ${currentIdx + 1} dari ${questions.length}`;
+
+        // Cek apakah soal memiliki teks bacaan
+        if (q.reading) {
+            readingContainer.style.display = 'block';
+            readingTitle.textContent = q.readingTitle || 'Bacaan';
+            readingContent.innerHTML = q.reading;
+        } else {
+            readingContainer.style.display = 'none';
+        }
+
+        // Tampilkan Pertanyaan
+        questionText.textContent = `${currentIdx + 1}. ${q.question}`;
+
+        // Render Pilihan Jawaban
+        optionsContainer.innerHTML = '';
+        const letters = ['A', 'B', 'C', 'D'];
+        const userAns = userAnswers[currentIdx];
+        const isAnswered = userAns !== null;
+
+        q.options.forEach((opt, optIdx) => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn';
+            btn.disabled = isAnswered;
+
+            if (isAnswered) {
+                if (optIdx === q.answer) {
+                    btn.classList.add('correct');
+                } else if (optIdx === userAns && userAns !== q.answer) {
+                    btn.classList.add('wrong');
+                }
+            }
+
+            btn.innerHTML = `
+                <span class="option-letter">${letters[optIdx]}</span>
+                <span class="jp-font">${opt}</span>
+            `;
+
+            btn.onclick = () => selectAnswer(optIdx);
+            optionsContainer.appendChild(btn);
+        });
+
+        // Tampilkan Pembahasan jika sudah dijawab
+        if (isAnswered) {
+            explanationBox.classList.add('show');
+            if (userAns === q.answer) {
+                explanationStatus.innerHTML = '✅ Jawabanmu Benar!';
+                explanationBox.style.background = '#f0fdf4';
+                explanationBox.style.borderColor = '#bbf7d0';
+                explanationBox.style.color = '#166534';
+            } else {
+                explanationStatus.innerHTML = `❌ Kurang Tepat (Jawaban Benar: ${letters[q.answer]})`;
+                explanationBox.style.background = '#fef2f2';
+                explanationBox.style.borderColor = '#fecaca';
+                explanationBox.style.color = '#991b1b';
+            }
+            explanationText.textContent = q.explanation;
+        } else {
+            explanationBox.classList.remove('show');
+        }
+
+        // Update Tombol Prev/Next
+        prevBtn.disabled = currentIdx === 0;
+        if (currentIdx === questions.length - 1) {
+            nextBtn.textContent = 'Selesai 🎉';
+            nextBtn.onclick = finishQuiz;
+        } else {
+            nextBtn.textContent = 'Selanjutnya →';
+            nextBtn.onclick = nextQuestion;
+        }
+
+        updateNavGridHighlight();
+    }
+
+    // Pilih Jawaban
+    function selectAnswer(optIdx) {
+        if (userAnswers[currentIdx] !== null) return;
+        userAnswers[currentIdx] = optIdx;
+        updateLiveScore();
+        renderQuestion();
+    }
+
+    // Update Warna Navigasi Nomor Soal
+    function updateNavGridHighlight() {
+        questions.forEach((q, idx) => {
+            const btn = document.getElementById(`nav-btn-${idx}`);
+            btn.className = 'num-btn';
+            if (idx === currentIdx) {
+                btn.classList.add('active');
+            }
+            if (userAnswers[idx] !== null) {
+                if (userAnswers[idx] === q.answer) {
+                    btn.classList.add('answered-correct');
+                } else {
+                    btn.classList.add('answered-wrong');
+                }
+            }
+        });
+    }
+
+    // Update Skor Sementara
+    function updateLiveScore() {
+        let correct = 0;
+        userAnswers.forEach((ans, idx) => {
+            if (ans !== null && ans === questions[idx].answer) {
+                correct++;
+            }
+        });
+        liveScore.textContent = `Benar: ${correct}`;
+    }
+
+    // Navigasi Soal
+    function goToQuestion(idx) {
+        currentIdx = idx;
+        renderQuestion();
+    }
+
+    function prevQuestion() {
+        if (currentIdx > 0) {
+            currentIdx--;
+            renderQuestion();
+        }
+    }
+
+    function nextQuestion() {
+        if (currentIdx < questions.length - 1) {
+            currentIdx++;
+            renderQuestion();
+        }
+    }
+
+    // Selesai Kuis & Tampilkan Hasil
+    function finishQuiz() {
+        let correct = 0;
+        let wrong = 0;
+        let unanswered = 0;
+
+        userAnswers.forEach((ans, idx) => {
+            if (ans === null) {
+                unanswered++;
+            } else if (ans === questions[idx].answer) {
+                correct++;
+            } else {
+                wrong++;
+            }
+        });
+
+        const score = Math.round((correct / questions.length) * 100);
+
+        document.getElementById('quiz-screen').style.display = 'none';
+        document.getElementById('result-screen').style.display = 'block';
+
+        document.getElementById('final-score').textContent = score;
+        document.getElementById('total-correct').textContent = correct;
+        document.getElementById('total-wrong').textContent = wrong;
+        document.getElementById('total-unanswered').textContent = unanswered;
+
+        const feedback = document.getElementById('feedback-message');
+        if (score >= 85) {
+            feedback.textContent = "Sugoi! Luar biasa, kamu sudah sangat siap menghadapi ASAS!";
+            feedback.style.color = "var(--success)";
+        } else if (score >= 70) {
+            feedback.textContent = "Bagus! Pertahankan dan pelajari lagi bagian yang masih keliru.";
+            feedback.style.color = "var(--primary)";
+        } else {
+            feedback.textContent = "Tetap semangat! Yuk baca lagi pembahasannya dan ulangi latihannya.";
+            feedback.style.color = "var(--danger)";
+        }
+    }
+
+    // Tinjau Kembali Soal
+    function reviewAnswers() {
+        document.getElementById('result-screen').style.display = 'none';
+        document.getElementById('quiz-screen').style.display = 'grid';
+        currentIdx = 0;
+        renderQuestion();
+    }
+
+    // Ulangi Kuis dari Awal
+    function restartQuiz() {
+        userAnswers = new Array(questions.length).fill(null);
+        currentIdx = 0;
+        updateLiveScore();
+        document.getElementById('result-screen').style.display = 'none';
+        document.getElementById('quiz-screen').style.display = 'grid';
+        renderQuestion();
+    }
+
+    // Jalankan saat halaman dimuat
+    window.onload = function() {
+        initNavGrid();
+        renderQuestion();
+    };
+</script>
+
+</body>
+</html>
